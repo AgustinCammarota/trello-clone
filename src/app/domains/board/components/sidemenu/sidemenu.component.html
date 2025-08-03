@@ -1,0 +1,63 @@
+<section id="sideMenuSection" class="flex flex-col w-52 justify-start items-start" cdkMenu>
+    @for (sideMenuOption of sideMenuOptions(); track sideMenuOption.icon) {
+        <a
+                [routerLink]="sideMenuOption.link"
+                routerLinkActive="text-blue-500 bg-blue-100 rounded"
+                class="w-full py-1 px-2 flex cursor-pointer items-center justify-start text-lg
+            space-x-2 mb-2 hover:text-blue-500 hover:bg-blue-100 hover:rounded"
+                cdkMenuItem>
+            <fa-icon [icon]="sideMenuOption.icon"></fa-icon>
+            <span>{{ sideMenuOption.text }}</span>
+        </a>
+    }
+
+    <cdk-accordion class="w-full mt-6">
+        <cdk-accordion-item
+          #accordionItem="cdkAccordionItem"
+          role="button"
+          tabindex="0"
+          [attr.id]="'accordion-header'"
+          [attr.aria-expanded]="accordionItem.expanded"
+          [attr.aria-controls]="'accordion-body'">
+            <div class="example-accordion-item-header" (click)="accordionItem.toggle()">
+                <span class="flex items-center justify-between text-gray-500 px-2">
+                    Workspace
+                    <fa-icon [icon]="accordionItem.expanded ? faMinus : faPlus"></fa-icon>
+                </span>
+            </div>
+            <div
+                    role="region"
+                    [style.display]="accordionItem.expanded ? '' : 'none'"
+                    [attr.id]="'accordion-body'"
+                    [attr.aria-labelledby]="'accordion-header'">
+                <ul class="ml-2 mt-2 flex flex-col text-sm text-gray-700">
+                    <li>
+                        <a class="block py-1 px-3"
+                        ><fa-icon [icon]="faTrello"></fa-icon> Boards</a
+                        >
+                    </li>
+                    <li>
+                        <a class="block py-1 px-3"
+                        ><fa-icon [icon]="faHeart"></fa-icon> Highlights</a
+                        >
+                    </li>
+                    <li>
+                        <a class="block py-1 px-3"
+                        ><fa-icon [icon]="faBorderAll"></fa-icon> Views</a
+                        >
+                    </li>
+                    <li>
+                        <a class="block py-1 px-3"
+                        ><fa-icon [icon]="faUsers"></fa-icon> Members</a
+                        >
+                    </li>
+                    <li>
+                        <a class="block py-1 px-3"
+                        ><fa-icon [icon]="faGear"></fa-icon> Settings</a
+                        >
+                    </li>
+                </ul>
+            </div>
+        </cdk-accordion-item>
+    </cdk-accordion>
+</section>

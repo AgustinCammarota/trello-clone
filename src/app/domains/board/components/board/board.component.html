@@ -1,0 +1,17 @@
+<section id="boardSection" class="px-2">
+    <h3 class="flex items-center justify-between w-48 text-xl font-bold text-gray-500 py-2">
+        <fa-icon [icon]="faClock"></fa-icon>
+        <span>Recently viewed</span>
+    </h3>
+
+
+    <ul class="flex container justify-start items-center gap-4 flex-wrap">
+        @for (board of boardList(); track board.id) {
+            <li>
+                <button type="button" class="flex mt-3 rounded w-56 h-32 p-2 bg-sky-700" (click)="navigateToBoard(board)">
+                    <span class="text-white text-lg font-bold align-text-bottom">{{board.name}}</span>
+                </button>
+            </li>
+        }
+    </ul>
+</section>

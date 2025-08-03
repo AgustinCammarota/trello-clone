@@ -1,0 +1,44 @@
+<section class="flex flex-col h-screen" id="scrollSection">
+    <h3 class="text-xl text-gray-500 font-bold px-6 my-6">Tabla</h3>
+
+    <form class="flex items-center justify-start w-full p-5" [formGroup]="searchForm">
+        <label for="default-search" class="mb-2 text-sm font-medium text-gray-900 sr-only dark:text-white">Search</label>
+        <div class="relative w-96">
+            <div class="absolute inset-y-0 start-0 flex items-center ps-3 pointer-events-none">
+                <svg class="w-4 h-4 text-gray-500 dark:text-gray-400" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 20 20">
+                    <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m19 19-4-4m0-7A7 7 0 1 1 1 8a7 7 0 0 1 14 0Z"/>
+                </svg>
+            </div>
+            <input formControlName="search" type="search" id="default-search" class="block w-full p-4 ps-10 text-sm text-gray-900 border border-gray-300 rounded-lg bg-gray-50 focus:ring-blue-500 focus:border-blue-500 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500" placeholder="Search Mockups, Logos..." required />
+            <button (click)="cleanSearch()" [disabled]="searchForm.invalid || !searchForm.value['search'] || searchForm.untouched" type="submit" class="text-white absolute end-2.5 bottom-2.5 bg-blue-700 hover:bg-blue-800 focus:ring-4 focus:outline-none focus:ring-blue-300 font-medium rounded-lg text-sm px-4 py-2 dark:bg-blue-600 dark:hover:bg-blue-700 dark:focus:ring-blue-800 disabled:bg-gray-600">Clean</button>
+        </div>
+    </form>
+
+    <div class="relative overflow-x-auto px-6">
+        <table
+                class="w-full text-sm text-left rtl:text-right text-gray-500 dark:text-gray-400"
+                cdk-table [dataSource]="productsResult">
+            <tr cdk-header-row *cdkHeaderRowDef="columns"></tr>
+            <tr cdk-row *cdkRowDef="let row; columns: columns"></tr>
+            <tr class="text-lg" cdk-footer-row *cdkFooterRowDef="columns"></tr>
+
+            <ng-container cdkColumnDef="id">
+                <th class="px-6 py-3 text-xs text-gray-700 uppercase bg-gray-50 dark:bg-gray-700 dark:text-gray-400" cdk-header-cell *cdkHeaderCellDef>Id.</th>
+                <td class="px-6 py-3 bg-white border-b dark:bg-gray-800 dark:border-gray-700" cdk-cell *cdkCellDef="let row;"> {{row.id}} </td>
+                <td class="px-6 py-3 bg-white border-b dark:bg-gray-800 dark:border-gray-700" cdk-footer-cell *cdkFooterCellDef></td>
+            </ng-container>
+
+            <ng-container cdkColumnDef="title">
+                <th class="px-6 py-3 text-xs text-gray-700 uppercase bg-gray-50 dark:bg-gray-700 dark:text-gray-400" cdk-header-cell *cdkHeaderCellDef>Title.</th>
+                <td class="px-6 py-3 bg-white border-b dark:bg-gray-800 dark:border-gray-700" cdk-cell *cdkCellDef="let row;"> {{row.title}} </td>
+                <td class="px-6 py-3 bg-white border-b dark:bg-gray-800 dark:border-gray-700" cdk-footer-cell *cdkFooterCellDef></td>
+            </ng-container>
+
+            <ng-container cdkColumnDef="price">
+                <th class="px-6 py-3 text-xs text-gray-700 uppercase bg-gray-50 dark:bg-gray-700 dark:text-gray-400" cdk-header-cell *cdkHeaderCellDef>Price.</th>
+                <td class="px-6 py-3 bg-white border-b dark:bg-gray-800 dark:border-gray-700" cdk-cell *cdkCellDef="let row;"> {{row.price | currency}} </td>
+                <td class="px-6 py-3 bg-white border-b dark:bg-gray-800 dark:border-gray-700" cdk-footer-cell *cdkFooterCellDef>{{totalPriceResult | currency}}</td>
+            </ng-container>
+        </table>
+    </div>
+</section>

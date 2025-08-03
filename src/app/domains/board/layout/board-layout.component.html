@@ -1,0 +1,7 @@
+<app-navbar [user]="user()"/>
+<section id="boardLayout" class="grid grid-cols-12 grid-rows-12 content-center py-10 px-24">
+    <app-sidemenu class="col-start-1 col-end-4 row-start-1 row-end-3 overflow-hidden"/>
+    <main class="col-start-4 col-end-13 row-start-1 row-end-5 overflow-hidden">
+        <router-outlet/>
+    </main>
+</section>

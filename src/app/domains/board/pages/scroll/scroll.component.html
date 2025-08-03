@@ -1,0 +1,42 @@
+<section class="flex flex-col h-screen" id="scrollSection">
+    <div class="w-full grow bg-sky-600 p-6">
+        <div class="flex gap-4">
+            <div class="w-1/2">
+                <h2 class="text-white">List A (Normal scroll)</h2>
+                <div class="h-64 w-full border overflow-y-scroll bg-white rounded mt-2">
+                    @if (products.length) {
+                        @for (product of products; track product?.id) {
+                            <div class="flex items-center space-x-4 p-2">
+                                <img class="w-10 h-10 rounded-full" [src]="product.images ? product.images[0] : ''" [alt]="product.title" />
+                                <div class="space-y-1 font-medium dark:text-white">
+                                    <div>{{product?.title}}</div>
+                                    <div class="text-sm text-gray-500 dark:text-gray-400">
+                                        {{product?.price | currency:'ARS':'symbol':'1.2-2' }}
+                                    </div>
+                                </div>
+                            </div>
+                        }
+                    }
+                </div>
+            </div>
+
+            <div class="w-1/2">
+                <h2 class="text-white">List B (Virtual scroll)</h2>
+                <cdk-virtual-scroll-viewport itemSize="50" class="h-64 w-full border overflow-y-scroll bg-white rounded mt-2">
+                    @if (products.length) {
+                        <div *cdkVirtualFor="let product of products" class="flex items-center space-x-4 p-2">
+                            <img class="w-10 h-10 rounded-full" [src]="product.images ? product.images[0] : ''" [alt]="product.title" />
+                            <div class="space-y-1 font-medium dark:text-white">
+                                <div>{{product?.title}}</div>
+                                <div class="text-sm text-gray-500 dark:text-gray-400">
+                                    {{product?.price | currency:'ARS':'symbol':'1.2-2' }}
+                                </div>
+                            </div>
+                        </div>
+                    }
+                </cdk-virtual-scroll-viewport>
+            </div>
+        </div>
+    </div>
+</section>
+
